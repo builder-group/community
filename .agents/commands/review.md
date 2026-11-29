@@ -1,19 +1,32 @@
 ---
-description: Review staged changes before committing and suggest a commit message
+description: Review staged changes, optionally fixing defects in a loop
+argument-hint: '[--fix]'
 disable-model-invocation: true
 ---
 
-Review staged changes before committing. Include unstaged or untracked changes only when explicitly asked.
+Review staged changes before committing. Include unstaged or untracked changes only when explicitly asked. If you made these changes in this session, run the review in a sub-agent with fresh context.
 
-This is review-only. Do not edit, stage, commit, switch branches, or run any git-mutating command.
+## Modes
 
-1. Inspect `git status --short --branch` and `git diff --staged`. State the scope. If nothing is staged, report that there is nothing in scope rather than silently reviewing unstaged changes.
-2. When asked to include the working tree, also inspect `git diff` and read relevant untracked files directly.
-3. Read the changed code and enough surrounding implementation, contracts, and applicable rules to assess behavior.
-4. Prioritize bugs, regressions, security risks, and material performance or compatibility problems. For public packages, consider exported types, entrypoints, and documented behavior.
-5. Lead with findings ordered by severity. Give file/line references, the concrete triggering condition and consequence, and the smallest practical fix. Explain uncertainty rather than presenting speculation as a defect.
-6. Report clear rule conflicts and maintainability issues separately from defects.
-7. Report verification performed, relevant gaps, and assumptions. Say when there are no actionable findings.
-8. Always suggest a concise commit message reflecting the reviewed changes, even when findings remain.
+- Without `--fix`, this is review-only: do not edit, stage, commit, switch branches, or run any git-mutating command.
+- With `--fix`, fix the confirmed defects in the working tree without staging them, then review the staged changes together with your fixes again with a fresh sub-agent. Stop when a review finds no confirmed defects, or after three rounds, and report what was fixed and what is still open.
 
-Keep the review concise and focused on risks over praise.
+## Scope
+
+- Inspect `git status --short --branch` and `git diff --staged`, and state the scope. If nothing is staged, say there is nothing in scope instead of reviewing unstaged changes.
+- When asked to include the working tree, also inspect `git diff` and read relevant untracked files.
+
+## Review
+
+- Read the changed code and enough surrounding implementation, contracts, and applicable rules to assess behavior.
+- Look for bugs, regressions, security risks, and material performance or compatibility problems. For public packages, consider exported types, entrypoints, and documented behavior.
+- Look for code that is harder to maintain than it needs to be: needless complexity, duplication, or ignoring an existing pattern or helper. Name the simpler alternative.
+- Before reporting a defect, check it against the code and drop it if its triggering condition cannot occur.
+
+## Report
+
+- Lead with findings ordered by severity: file and line, the concrete triggering condition and consequence, and the smallest practical fix. Explain remaining uncertainty instead of presenting speculation as a defect.
+- Report rule conflicts and maintainability issues separately from defects.
+- Report verification performed, gaps, and assumptions. Say when there are no actionable findings.
+- Suggest a concise commit message for the reviewed changes, even when findings remain.
+- Keep it concise and focused on risks over praise.
