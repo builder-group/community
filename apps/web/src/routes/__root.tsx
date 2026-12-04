@@ -18,16 +18,14 @@ export const Route = createRootRoute({
 				{ title: 'builder.group' },
 				{
 					name: 'description',
-					content:
-						'An indie software studio shipping SaaS products and open-source TypeScript libraries in public.'
+					content: siteDescription
 				},
 				{ property: 'og:type', content: 'website' },
 				{ property: 'og:site_name', content: 'builder.group' },
 				{ property: 'og:title', content: 'builder.group' },
 				{
 					property: 'og:description',
-					content:
-						'An indie software studio shipping SaaS products and open-source TypeScript libraries in public.'
+					content: siteDescription
 				},
 				{ property: 'og:url', content: url },
 				{ property: 'og:image', content: 'https://builder.group/og.png' },
@@ -36,8 +34,7 @@ export const Route = createRootRoute({
 				{ name: 'twitter:title', content: 'builder.group' },
 				{
 					name: 'twitter:description',
-					content:
-						'An indie software studio shipping SaaS products and open-source TypeScript libraries in public.'
+					content: siteDescription
 				},
 				{ name: 'twitter:image', content: 'https://builder.group/og.png' }
 			],
@@ -64,8 +61,15 @@ export const Route = createRootRoute({
 						'@context': 'https://schema.org',
 						'@type': 'Organization',
 						'name': 'builder.group',
-						'url': 'https://builder.group',
-						'sameAs': ['https://github.com/builder-group', 'https://x.com/bennobuilder']
+						'url': appConfig.website,
+						'logo': `${appConfig.website}/illustrations/logos/builder-group.png`,
+						'email': 'hello@builder.group',
+						'description': siteDescription,
+						'sameAs': [
+							appConfig.social.github,
+							'https://x.com/bennobuilder',
+							appConfig.help.discord
+						]
 					})
 				}
 			]
@@ -74,6 +78,9 @@ export const Route = createRootRoute({
 	shellComponent: ShellComponent,
 	notFoundComponent: NotFoundComponent
 });
+
+const siteDescription =
+	'An indie software studio shipping apps, products, and open-source TypeScript libraries in public.';
 
 function ShellComponent(props: { children: React.ReactNode }) {
 	const { children } = props;

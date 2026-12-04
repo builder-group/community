@@ -5,27 +5,22 @@ export const projectsConfig: {
 } = {
 	projects: [
 		// MARK: - Products: In Progress
-		{
-			id: 'selfiemirror',
-			name: 'SelfieMirror',
-			description: 'iPhone app for aligning mirror selfies and creating timelapse videos',
-			logo: { type: 'image', src: '/illustrations/logos/selfiemirror.png' },
-			startedAt: { year: 2026, month: 11 },
-			status: 'in-progress',
-			category: 'saas',
-			tags: [{ type: 'app-store', url: 'https://apps.apple.com/app/id6828735544' }]
-		},
-		{
-			id: 'myedition',
-			name: 'MyEdition',
-			description: 'Online store for turning personal photos and memories into collectible cards',
-			logo: { type: 'image', src: '/illustrations/logos/myedition.png' },
-			startedAt: { year: 2026, month: 10 },
-			status: 'in-progress',
-			category: 'ecommerce',
-			tags: []
-		},
+		//
 		// MARK: - Products: Maintenance
+		{
+			id: 'kioku',
+			name: 'Kioku',
+			description:
+				'Local-first Notion alternative on Markdown and git, with custom blocks and an MCP server for agents',
+			logo: { type: 'image', src: '/illustrations/logos/kioku.png' },
+			startedAt: { year: 2026, month: 12 },
+			status: 'maintenance',
+			category: 'saas',
+			tags: [
+				{ type: 'lab' },
+				{ type: 'github', url: `${appConfig.social.github}/lab/tree/develop/apps/kioku` }
+			]
+		},
 		{
 			id: 'saku',
 			name: 'Saku',
@@ -89,7 +84,7 @@ export const projectsConfig: {
 		{
 			id: 'derive',
 			name: 'Derive',
-			description: 'iPhone app to pick a color, find 9 matching things, and fill a 3×3 photo grid',
+			description: 'iPhone photo game: pick a color, find 9 matching things, and fill a 3×3 grid',
 			logo: { type: 'image', src: '/illustrations/logos/derive.png' },
 			startedAt: { year: 2026, month: 1 },
 			status: 'maintenance',
@@ -122,7 +117,7 @@ export const projectsConfig: {
 		{
 			id: 'learnlinesfaster',
 			name: 'LearnLinesFaster',
-			description: 'Web app for memorizing lines using first-letter hints',
+			description: 'Web app for memorizing script lines using first-letter hints',
 			logo: { type: 'emoji', value: '✨' },
 			startedAt: { year: 2025, month: 10 },
 			status: 'maintenance',
@@ -164,7 +159,7 @@ export const projectsConfig: {
 		{
 			id: 'saku-v1',
 			name: 'Saku v1',
-			description: 'Open-source page builder for creators on Bluesky / AT Protocol',
+			description: 'Open-source link-in-bio page builder for creators on Bluesky / AT Protocol',
 			logo: { type: 'image', src: '/illustrations/logos/saku-v1.png' },
 			startedAt: { year: 2025, month: 1 },
 			endedAt: { year: 2025, month: 6 },
@@ -178,7 +173,8 @@ export const projectsConfig: {
 		{
 			id: 'sub-me',
 			name: 'Sub.Me',
-			description: 'Community and payment platform for creators',
+			description:
+				'Link-in-bio page for creators with paid subscriptions to private Discord and Telegram communities',
 			logo: { type: 'image', src: '/illustrations/logos/sub-me.png' },
 			startedAt: { year: 2024, month: 11 },
 			endedAt: { year: 2024, month: 12 },
@@ -188,14 +184,50 @@ export const projectsConfig: {
 		},
 		// MARK: - Products: Discontinued
 		{
+			id: 'selfiemirror',
+			name: 'SelfieMirror',
+			description:
+				'Online store for selfie mirrors, with an iPhone app that aligns mirror selfies into reels',
+			logo: { type: 'image', src: '/illustrations/logos/selfiemirror.png' },
+			startedAt: { year: 2026, month: 11 },
+			endedAt: { year: 2026, month: 12 },
+			status: 'discontinued',
+			category: 'ecommerce',
+			tags: [
+				{ type: 'lab' },
+				{ type: 'app-store', url: 'https://apps.apple.com/app/id6828735544' },
+				{ type: 'github', url: `${appConfig.social.github}/lab/tree/develop/apps/selfiemirror` }
+			]
+		},
+		{
+			id: 'myedition',
+			name: 'MyEdition',
+			description:
+				'Online store for TCG-style collectible cards made from your own photos and memories',
+			logo: { type: 'image', src: '/illustrations/logos/myedition.png' },
+			startedAt: { year: 2026, month: 10 },
+			endedAt: { year: 2026, month: 11 },
+			status: 'discontinued',
+			category: 'ecommerce',
+			tags: []
+		},
+		{
 			id: 'isshin',
 			name: 'Isshin',
 			description: 'macOS app that auto-adapts app blockers to your daily task plan',
 			logo: { type: 'image', src: '/illustrations/logos/isshin.png' },
 			startedAt: { year: 2025, month: 11 },
+			endedAt: { year: 2025, month: 12 },
 			status: 'discontinued',
 			category: 'saas',
-			tags: [{ type: 'website', url: 'https://isshin.app/' }]
+			tags: [
+				{ type: 'lab' },
+				{ type: 'website', url: 'https://isshin.app/' },
+				{
+					type: 'github',
+					url: `${appConfig.social.github}/lab/tree/archive/isshin/apps/_archive/isshin`
+				}
+			]
 		},
 		{
 			id: 'gazegames',
@@ -212,7 +244,7 @@ export const projectsConfig: {
 				{ type: 'website', url: 'https://gazegames.vercel.app/' },
 				{
 					type: 'github',
-					url: `${appConfig.social.github}/lab/tree/develop/apps/_deprecated/gazegames`
+					url: `${appConfig.social.github}/lab/tree/archive/gazegames/apps/_archive/gazegames`
 				}
 			]
 		},
@@ -228,9 +260,21 @@ export const projectsConfig: {
 			tags: []
 		},
 		{
+			id: 'whimsiduck',
+			name: 'WhimsiDuck',
+			description: 'Instagram page of whimsical duck illustrations',
+			logo: { type: 'image', src: '/illustrations/logos/whimsiduck.png' },
+			startedAt: { year: 2025, month: 9 },
+			endedAt: { year: 2025, month: 10 },
+			status: 'discontinued',
+			category: 'saas',
+			tags: []
+		},
+		{
 			id: 'tasu',
 			name: 'Tasu',
-			description: 'Open-source, video-first customer support tool',
+			description:
+				'Video-first customer support tool for showing problems and fixes instead of typing them out',
 			logo: { type: 'image', src: '/illustrations/logos/tasu.png' },
 			startedAt: { year: 2025, month: 8 },
 			endedAt: { year: 2025, month: 10 },
@@ -252,7 +296,7 @@ export const projectsConfig: {
 		{
 			id: 'chatsnap',
 			name: 'ChatSnap',
-			description: 'Automated YouTube channel posting AI-generated chat conversation videos',
+			description: 'Semi-automated YouTube channel posting chat conversation videos',
 			logo: { type: 'image', src: '/illustrations/logos/chatsnap.png' },
 			startedAt: { year: 2024, month: 9 },
 			endedAt: { year: 2024, month: 12 },
@@ -263,7 +307,7 @@ export const projectsConfig: {
 		{
 			id: 'midimarble',
 			name: 'MidiMarble',
-			description: 'Automated YouTube channel posting AI-generated marble music videos',
+			description: 'Semi-automated YouTube channel posting marble music videos',
 			logo: { type: 'image', src: '/illustrations/logos/midimarble.png' },
 			startedAt: { year: 2024, month: 9 },
 			endedAt: { year: 2024, month: 12 },

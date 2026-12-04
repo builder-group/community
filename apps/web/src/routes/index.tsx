@@ -9,18 +9,14 @@ export const Route = createFileRoute('/')({
 	component: RouteComponent,
 	head: () => ({
 		meta: [
-			{ title: 'builder.group — Indie Software Studio' },
-			{
-				name: 'description',
-				content:
-					'builder.group is an indie software studio shipping SaaS products and open-source TypeScript libraries in public. Home of Saku, FocusCat, Kairos, Tapling, feature-fetch, ecsify, and more.'
-			},
-			{ property: 'og:title', content: 'builder.group — Indie Software Studio' },
-			{
-				property: 'og:description',
-				content:
-					'An indie software studio shipping SaaS products and open-source TypeScript libraries in public. Home of Saku, FocusCat, Kairos, Tapling, feature-fetch, ecsify, and more.'
-			}
+			{ title: homeTitle },
+			{ name: 'description', content: homeDescription },
+			{ property: 'og:title', content: homeTitle },
+			{ property: 'og:description', content: homeDescription },
+			{ property: 'og:image:alt', content: 'builder.group' },
+			{ name: 'twitter:title', content: homeTitle },
+			{ name: 'twitter:description', content: homeDescription },
+			{ name: 'twitter:image:alt', content: 'builder.group' }
 		]
 	}),
 	loader: async () => {
@@ -30,16 +26,27 @@ export const Route = createFileRoute('/')({
 	staleTime: Infinity
 });
 
+const homeTitle = 'builder.group | Indie Software Studio';
+const homeDescription =
+	'Indie software studio shipping apps, products, and open-source TypeScript libraries in public. Home of Saku, Kioku, FocusCat, Kairos, and feature-fetch.';
+
 function RouteComponent() {
 	const { npmDownloads } = Route.useLoaderData();
 
-	const productProjects = projectsConfig.projects
+	const projects = projectsConfig.projects
 		.filter((p) => p.category === 'saas' || p.category === 'ecommerce')
 		.sort((a, b) => {
 			const aDate = a.startedAt.year * 12 + (a.startedAt.month ?? 0);
 			const bDate = b.startedAt.year * 12 + (b.startedAt.month ?? 0);
 			return bDate - aDate;
 		});
+	const activeProjects = projects.filter(
+		(p) => p.status !== 'discontinued' && p.status !== 'pivoted'
+	);
+	const pastProjects = projects.filter(
+		(p) => p.status === 'discontinued' || p.status === 'pivoted'
+	);
+
 	const packages = projectsConfig.projects
 		.filter((p) => p.category === 'package')
 		.sort((a, b) => (npmDownloads[b.name] ?? 0) - (npmDownloads[a.name] ?? 0));
@@ -102,10 +109,22 @@ function RouteComponent() {
 							</p>
 						</div>
 						<div className="bg-base-300 grid grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-3">
-							{productProjects.map((project) => (
+							{activeProjects.map((project) => (
 								<ProjectCell key={project.id} project={project} />
 							))}
 						</div>
+						{pastProjects.length > 0 && (
+							<details>
+								<summary className="bg-base-100 text-base-500 hover:text-base-800 cursor-pointer px-5 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2">
+									Past projects ({pastProjects.length})
+								</summary>
+								<div className="bg-base-300 grid grid-cols-1 gap-px pt-px sm:grid-cols-2 lg:grid-cols-3">
+									{pastProjects.map((project) => (
+										<ProjectCell key={project.id} project={project} />
+									))}
+								</div>
+							</details>
+						)}
 					</div>
 				</CanvasFrame>
 
@@ -241,6 +260,8 @@ const ProjectCell: React.FC<TProjectCellProps> = (props) => {
 									href={`${appConfig.social.github}/lab`}
 									target="_blank"
 									rel="noopener noreferrer"
+									title="Experimental project"
+									aria-label="Experimental project"
 									className="text-base-950 group ml-1 text-[13px]"
 								>
 									[
