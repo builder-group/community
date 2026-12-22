@@ -1,6 +1,6 @@
 # Project Agent Guide
 
-The maintainer's own agent sessions also follow the process rules in their private workspace, `AGENTS.md` of the `hub` folder beside the main checkout (`../hub/AGENTS.md` from there). Where the two disagree, those rules apply to a session or agent started from that workspace, and the rules here to everyone else.
+The maintainer's own agent sessions also follow the process rules in their private workspace, `AGENTS.md` of the `hub` folder beside the main checkout (`../hub/AGENTS.md` from there). Where the two disagree, those rules apply to a session or agent working a row of that workspace's Work board, and the rules here to everyone else.
 
 ## Repository Context
 
@@ -67,5 +67,6 @@ Consult these when changing app structure or module boundaries.
 
 ## Workflows
 
-- Where the maintainer's review and orchestration process lives: [.agents/commands/review.md](.agents/commands/review.md), [.agents/commands/orchestrate.md](.agents/commands/orchestrate.md)
+- Review with a fresh agent: [.agents/commands/review.md](.agents/commands/review.md)
+- Where the maintainer's orchestration process lives: [.agents/commands/orchestrate.md](.agents/commands/orchestrate.md)
 - Maintaining or sharing this setup: [.agents/README.md](.agents/README.md)

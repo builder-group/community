@@ -19,6 +19,6 @@ Community is the canonical source for shared `rules/`. Each repository keeps its
 When syncing:
 
 1. Compare the destination's shared files and preserve intentional local differences
-2. Copy only the rules and workflows the destination uses. Remove superseded files and update references
+2. Copy only the rules the destination uses. Remove superseded files and update references
 3. Adapt the destination's library links to documentation matching its installed versions, and include architecture references only where relevant
 4. Check formatting, local links, and the diff before considering the sync complete
