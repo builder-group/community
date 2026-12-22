@@ -65,5 +65,5 @@ Consult these when changing app structure or module boundaries.
 
 ## Workflows
 
-- Review a change with a fresh agent: [.agents/commands/review.md](.agents/commands/review.md)
+- Staged pre-commit review: [.agents/commands/review.md](.agents/commands/review.md)
 - Maintaining or sharing this setup: [.agents/README.md](.agents/README.md)
