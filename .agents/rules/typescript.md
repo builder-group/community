@@ -10,7 +10,7 @@ Apply these defaults to TypeScript and TSX, following local exceptions. React co
 - Prefer named booleans for complex conditions. Use guard clauses for invalid or error cases, keeping the main success path last.
 - Prefer inline defaults for simple options. Do not extract constants or abstractions without a concrete use.
 - Use `camelCase` for functions and variables, and `PascalCase` for classes and React components. Keep established `UPPER_SNAKE_CASE` conventions for fixed constants.
-- Use `PascalCase` filenames for class and component modules, and `kebab-case` for other modules. Preserve framework-required filenames.
+- Use `PascalCase` filenames for class and component modules, named for the class or component they hold, and `kebab-case` for other modules, including a class grouped with helpers used apart from it. Preserve framework-required filenames.
 - Let the main exported API lead the file unless a dependency must be declared first. Keep its supporting types, config, and helpers nearby, grouped by owner.
 - Use `export * from` in barrel files
 - Keep explicit types at module boundaries. Use `any` only for a narrow, explained exception.
