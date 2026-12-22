@@ -1,5 +1,7 @@
 # Project Agent Guide
 
+The maintainer's own agent sessions also follow the process rules in their private workspace, `AGENTS.md` of the `hub` folder beside this checkout (`../hub/AGENTS.md`). Where the two disagree, those rules apply to a work session started from that workspace, and the rules here to everyone else.
+
 ## Repository Context
 
 - This is the builder.group community monorepo for reusable packages, crates, templates, and examples
@@ -65,6 +67,5 @@ Consult these when changing app structure or module boundaries.
 
 ## Workflows
 
-- Staged pre-commit review: [.agents/commands/review.md](.agents/commands/review.md)
-- Orchestrating a task through sub-agents: [.agents/commands/orchestrate.md](.agents/commands/orchestrate.md)
+- Where the maintainer's review and orchestration process lives: [.agents/commands/review.md](.agents/commands/review.md), [.agents/commands/orchestrate.md](.agents/commands/orchestrate.md)
 - Maintaining or sharing this setup: [.agents/README.md](.agents/README.md)
