@@ -1,6 +1,6 @@
 # Agent Configuration
 
-Root `AGENTS.md` is the repository entry point. It links to shared conventions in `rules/`, reusable prompts in `commands/`, and repository-specific documentation.
+Root `AGENTS.md` is the repository entry point. It links to shared conventions in `rules/`, command prompts in `commands/`, and repository-specific documentation.
 
 Root `CLAUDE.md` imports `AGENTS.md`, and `.claude/commands/` is a symlink to `commands/`.
 
@@ -14,7 +14,7 @@ The rules are ordinary Markdown, read through the root guide. Each command promp
 
 ## Sharing Across Repositories
 
-Community is the canonical source for shared `rules/` and `commands/`. Keep each repository's product context, validation instructions, and documentation references in its own `AGENTS.md`.
+Community is the canonical source for shared `rules/`. Each repository keeps its own `commands/`. Keep each repository's product context, validation instructions, and documentation references in its own `AGENTS.md`.
 
 When syncing:
 

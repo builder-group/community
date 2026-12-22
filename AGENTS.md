@@ -1,6 +1,6 @@
 # Project Agent Guide
 
-The maintainer's own agent sessions also follow the process rules in their private workspace, `AGENTS.md` of the `hub` folder beside this checkout (`../hub/AGENTS.md`). Where the two disagree, those rules apply to a work session started from that workspace, and the rules here to everyone else.
+The maintainer's own agent sessions also follow the process rules in their private workspace, `AGENTS.md` of the `hub` folder beside the main checkout (`../hub/AGENTS.md` from there). Where the two disagree, those rules apply to a session or agent started from that workspace, and the rules here to everyone else.
 
 ## Repository Context
 
